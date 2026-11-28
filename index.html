@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조민규 · 포트폴리오</title>
+<style>
+  :root{--bg:#fafaf7;--ink:#1c1c1a;--sub:#6b6b66;--line:#e4e3dc;--accent:#2f5d50;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:56px 22px 80px}
+  h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em}
+  .lead{color:var(--sub);margin:0 0 6px}
+  .links a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+  h2{font-size:13px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:44px 0 14px;font-weight:700}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 12px}
+  .card h3{margin:0 0 2px;font-size:18px;letter-spacing:-.01em}
+  .meta{font-size:13px;color:var(--sub);margin:0 0 8px}
+  .card p{margin:6px 0}
+  ul{margin:6px 0 0;padding-left:20px}
+  li{margin:3px 0}
+  .tag{display:inline-block;font-size:12px;color:var(--accent);background:#e8f0ed;border-radius:99px;padding:1px 9px;margin:0 4px 0 0}
+  footer{margin-top:48px;color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>조민규</h1>
+  <p class="lead">한밭대학교 기계공학과 · 필요한 걸 직접 만들어 보는 개발자</p>
+  <p class="links">GitHub <a href="https://github.com/BBONGTTA">github.com/BBONGTTA</a></p>
+  <p>AI 코딩 에이전트(Claude Code)와 함께 앱과 웹을 만들어 왔습니다. 아래는 직접 기획하거나 만든 것들이고, 코드 저장소 대부분은 비공개입니다.</p>
+
+  <h2>대회 · 팀 프로젝트</h2>
+  <div class="card">
+    <h3>강원 이동도움 — 어르신 이동 지원사업 안내</h3>
+    <p class="meta">한림대 2026 AI 활용 전국 대학생 창업 해커톤 · 팀 텔레토비(4명) · 2026.11</p>
+    <p>강원 18개 시군의 어르신 이동 지원사업을 모아, 이용 가능한 제도와 신청 창구를 안내하는 서비스를 기획했습니다. 속초는 70세·월 10회, 양양은 65세·월 20회처럼 시군마다 기준이 달랐습니다.</p>
+    <ul>
+      <li>내 역할: 강원 9개 시군(A구역)과 도 공통 지원사업 수집</li>
+      <li>국민신문고에 12건을 문의해 5건의 답변을 수집 결과에 반영</li>
+    </ul>
+    <p><span class="tag">자료 수집</span><span class="tag">기획</span><span class="tag">팀 프로젝트</span></p>
+  </div>
+
+  <h2>앱 · 웹</h2>
+  <div class="card">
+    <h3>찰칵코치</h3>
+    <p class="meta">안드로이드 앱 · Kotlin</p>
+    <p>구도와 카메라 설정을 알려 주는 사진 코치 앱입니다.</p>
+  </div>
+  <div class="card">
+    <h3>코스로</h3>
+    <p class="meta">모바일 앱 · Expo(React Native) · Supabase</p>
+    <p>여행 일정을 짜고 공유하는 앱입니다. 장소 자동완성과 지도로 일정을 만들고, 여행 중에는 GPS로 장소 도착과 이동을 자동 기록합니다. 다른 사람의 공개 일정을 둘러보고 찜·복사·신고할 수 있습니다.</p>
+  </div>
+  <div class="card">
+    <h3>월세콕</h3>
+    <p class="meta">집주인·세입자용 월세 관리 앱 · Expo(React Native) · 웹 배포 · 안드로이드 출시 준비 중</p>
+    <p>집주인이 건물·호실·계약·월세 수납을 관리하고, 세입자는 설치 없이 웹으로 자기 계약을 확인하는 앱입니다.</p>
+    <ul>
+      <li>장부, 수납 달력, 어르신 모드, 가족 공유, 납부일 푸시, 수동 입금 확인</li>
+      <li>안드로이드 비공개 테스트 단계이고, 소개 페이지는 <a href="https://wolsekok-landing.vercel.app">wolsekok-landing.vercel.app</a>에 공개돼 있습니다</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>건물주</h3>
+    <p class="meta">집주인 개인용 관리 앱 · Expo(React Native) · 웹 자동 배포</p>
+    <p>집주인 한 명이 매물·세입자·월 수납을 관리하는 앱입니다. 웹이 주 대상이고 push할 때마다 자동으로 배포됩니다.</p>
+    <ul>
+      <li>매물 관리, 월별 수납 현황(미납·연체 계산), 계약 만료 알림 배지</li>
+      <li><a href="https://geonmulju.vercel.app">geonmulju.vercel.app</a></li>
+    </ul>
+    <p>개인정보처리방침과 계정 삭제 안내 페이지는 공개 저장소(soso-apps-legal)로 운영합니다.</p>
+  </div>
+  <div class="card">
+    <h3>정 군의 원고 — 한국어 추리 웹 게임 기획</h3>
+    <p class="meta">기획 · 웹 시제품 · 2026.11</p>
+    <p>순서가 섞인 원고 열두 장을 맞추면 사건과 범인이 드러나는 1930년대 경성 배경 추리 게임입니다. 비슷한 해외 퍼즐북은 있지만 한국어·디지털판은 없다는 것을 조사로 확인하고 시작했습니다.</p>
+    <ul>
+      <li>기획서 4종, 용어집, 결정 기록(ADR)으로 결정을 하나씩 확정</li>
+      <li>원고를 끌어서 정렬하는 웹 시제품 제작</li>
+    </ul>
+  </div>
+
+  <h2>맥 앱 · 도구</h2>
+  <div class="card">
+    <h3>FocusDim</h3>
+    <p class="meta">macOS 메뉴 막대 앱 · Swift</p>
+    <p>맨 앞 창만 밝게 두고 나머지 화면을 어둡게 가려 주는 개인용 앱입니다. 유료 앱의 동작 원리를 분석한 뒤 코드는 새로 작성했습니다.</p>
+  </div>
+  <div class="card">
+    <h3>RunCat Mine · ClangNotch 개조</h3>
+    <p class="meta">오픈소스 개인 포크 · Apache 2.0 · MIT</p>
+    <ul>
+      <li>RunCat: 실제 macOS 메모리 압력을 읽어 색으로 표시, 앱별 램 순위와 안전 종료 기능 추가</li>
+      <li>ClangNotch: 노치 아래에 FocusDim 조작 칸 추가, 앱끼리 알림으로 연동</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>릴스 만들기 수업과 제작 도구</h3>
+    <p class="meta">1:1 강의 · 2026.11</p>
+    <p>채권추심 회사 담당자에게 직접 찍은 영상을 숏폼 릴스로 만드는 방법을 가르쳤습니다. 자르기·받아쓰기 자막·합치기를 한 번에 하는 도구를 만들고, 수강생이 윈도우 노트북에서 혼자 쓸 수 있게 패키지와 자가 점검 기능을 함께 전달했습니다.</p>
+  </div>
+
+  <h2>이번 해커톤에서 하고 싶은 것</h2>
+  <div class="card">
+    <p>강원 이동도움에서 모은 공고 문서를 근거로, "양양 66세인데 월 몇 회 쓸 수 있어?"에 답하고 이용 가능한 제도를 추천하는 RAG 챗봇을 만들어 보려 합니다. 근거를 못 찾으면 "확인 불가"로 답하고, AutoRAG로 검색 방식을 숫자로 비교해 가장 좋은 조합을 고릅니다.</p>
+  </div>
+
+  <footer>RAG·AutoRAG 구현 경험은 아직 없고, 이번 기회에 처음부터 배우고 싶습니다.</footer>
+</main>
+</body>
+</html>
