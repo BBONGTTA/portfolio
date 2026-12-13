@@ -11,103 +11,123 @@
   main{max-width:760px;margin:0 auto;padding:56px 22px 80px}
   h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em}
   .lead{color:var(--sub);margin:0 0 6px}
-  .links a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+  a{color:var(--accent)}
+  .links a{text-decoration:none;border-bottom:1px solid var(--accent)}
   h2{font-size:13px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:44px 0 14px;font-weight:700}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 12px}
   .card h3{margin:0 0 2px;font-size:18px;letter-spacing:-.01em}
-  .meta{font-size:13px;color:var(--sub);margin:0 0 8px}
+  .meta{font-size:13px;color:var(--sub);margin:0 0 10px}
   .card p{margin:6px 0}
+  .pbr{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;margin:8px 0 4px}
+  .pbr dt{font-size:13px;font-weight:700;color:var(--accent);padding-top:2px}
+  .pbr dd{margin:0}
+  .pbr ul{margin:0;padding-left:18px}
+  .note{font-size:13px;color:var(--sub)}
   ul{margin:6px 0 0;padding-left:20px}
   li{margin:3px 0}
-  .tag{display:inline-block;font-size:12px;color:var(--accent);background:#e8f0ed;border-radius:99px;padding:1px 9px;margin:0 4px 0 0}
+  .tag{display:inline-block;font-size:12px;color:var(--accent);background:#e8f0ed;border-radius:99px;padding:1px 9px;margin:4px 4px 0 0}
+  .todo{background:#fff3c4;border-radius:4px;padding:0 4px}
   footer{margin-top:48px;color:var(--sub);font-size:13px}
+  @media(max-width:520px){.pbr{grid-template-columns:1fr}.pbr dt{padding-top:6px}}
 </style>
 </head>
 <body>
 <main>
   <h1>조민규</h1>
-  <p class="lead">한밭대학교 기계공학과 · 필요한 걸 직접 만들어 보는 개발자</p>
+  <p class="lead">국립한밭대학교 기계공학과 · 필요한 걸 직접 만들어 보는 개발자</p>
   <p class="links">GitHub <a href="https://github.com/BBONGTTA">github.com/BBONGTTA</a></p>
-  <p>AI 코딩 에이전트(Claude Code)와 함께 앱과 웹을 만들어 왔습니다. 아래는 직접 기획하거나 만든 것들이고, 코드 저장소 대부분은 비공개입니다.</p>
+  <p>AI 코딩 에이전트(Claude Code)와 함께 앱과 웹을 만들어 왔습니다. 각 프로젝트를 어떤 문제에서 시작해 무엇을 만들었고 결과가 어땠는지 순서로 정리했습니다. 코드 저장소 대부분은 비공개입니다.</p>
 
-  <h2>대회 · 팀 프로젝트</h2>
+  <h2>대표 프로젝트</h2>
+
+  <div class="card">
+    <h3>눈썰미 (Scam Guard) — 부모님 세대용 사기 문자 판정</h3>
+    <p class="meta">개인 프로젝트 · 판정 엔진·평가 도구 · Node.js · 언어 모델 · 2026.11~</p>
+    <dl class="pbr">
+      <dt>문제</dt>
+      <dd>어르신은 수상한 문자를 받아도 바로 물어볼 사람이 없고, 일반 스팸 차단은 가족·지인 사칭이나 "직접 확인이 필요한 문자"를 구분해 주지 못합니다.</dd>
+      <dt>만든 것</dt>
+      <dd><ul>
+        <li>링크·전화번호·계좌를 코드로 먼저 분석(공식 도메인·대표번호 대조, 개인정보 가림)하고, 그 결과와 판정 기준을 언어 모델에 넘겨 정상 / 주의 / 악성으로 판정하는 엔진</li>
+        <li>단순 프롬프트(기준선)와 같은 문항으로 비교하는 평가 도구. 앱보다 "엔진이 기준선을 이기는지"를 먼저 확인하기로 정함</li>
+        <li>스크린샷 입력, 단축 URL 확인은 시제품 단계</li>
+      </ul></dd>
+      <dt>결과</dt>
+      <dd><ul>
+        <li>가장 최근 최종 시험(2026.12.08): 엔진을 보지 않고 따로 작성한 평가 90문항을 3번씩 판정: 사기 문구 판정 81건 중 <b>79건 탐지, 놓친 사기 0건</b> (기준선 70건 탐지, 2건 놓침)</li>
+        <li>'주의' 판정 일치 87% (기준선 74%)</li>
+        <li>남은 과제: 정상 문구 판정 120건 중 5건에서 진짜 기관의 부가 번호를 사기로 봄 → 공식 번호 목록 보강 중</li>
+      </ul></dd>
+    </dl>
+    <p class="note">평가 문구는 실제 사기 문자가 아니라 공개 사례 유형을 참고해 작성한 문구입니다.</p>
+    <p><span class="tag">AI 판정</span><span class="tag">평가 설계</span><span class="tag">개인 프로젝트</span></p>
+  </div>
+
+  <div class="card">
+    <h3>월세콕 — 집주인·세입자 월세 관리 앱</h3>
+    <p class="meta">개인 프로젝트 · Expo(React Native) · Supabase · 웹 배포 · 안드로이드 비공개 테스트</p>
+    <dl class="pbr">
+      <dt>문제</dt>
+      <dd>부모님이 쓰실 월세 관리 웹을 먼저 만들어 드렸는데, 방을 여러 개 세놓는 고령 집주인과 대신 관리하는 자녀에게 맞는 앱은 찾기 어려웠습니다. 그래서 같은 처지의 집주인도 쓸 수 있게 공개 앱으로 다시 만들었습니다.</dd>
+      <dt>만든 것</dt>
+      <dd><ul>
+        <li>집주인은 건물·호실·계약·월세 수납을 관리하고, 세입자는 설치 없이 웹으로 자기 계약을 확인</li>
+        <li>세입자가 "보냈어요"를 누르면 집주인이 확인해야 납부로 기록되는 수납 흐름</li>
+        <li>장부, 수납 달력, 어르신 모드, 가족 공유, 납부일 푸시, 계약별 대화방, 사진 수리 요청</li>
+      </ul></dd>
+      <dt>결과</dt>
+      <dd><ul>
+        <li>웹 배포(<a href="https://wolsekok.vercel.app">wolsekok.vercel.app</a>), 구글 플레이 비공개 테스트에 17번째 빌드 출시(2026.12.12)</li>
+        <li>최근 고친 것: 입금 문자 인식, 월세 청구 계산, 같은 달 이중 납부 막기</li>
+        <li>정식 출시 조건(테스터 12명이 14일 참여)을 위해 테스터 모집 중, 지금 외부 테스터 2명</li>
+        <li>소개 페이지 <a href="https://wolsekok-landing.vercel.app">wolsekok-landing.vercel.app</a></li>
+      </ul></dd>
+    </dl>
+    <p><span class="tag">기획</span><span class="tag">앱 개발</span><span class="tag">배포</span></p>
+  </div>
+
   <div class="card">
     <h3>강원 이동도움 — 어르신 이동 지원사업 안내</h3>
     <p class="meta">한림대 2026 AI 활용 전국 대학생 창업 해커톤 · 팀 텔레토비(4명) · 2026.11</p>
-    <p>강원 18개 시군의 어르신 이동 지원사업을 모아, 이용 가능한 제도와 신청 창구를 안내하는 서비스를 기획했습니다. 속초는 70세·월 10회, 양양은 65세·월 20회처럼 시군마다 기준이 달랐습니다.</p>
-    <ul>
-      <li>내 역할: 강원 9개 시군(A구역)과 도 공통 지원사업 수집</li>
-      <li>국민신문고에 12건을 문의해 5건의 답변을 수집 결과에 반영</li>
-    </ul>
+    <dl class="pbr">
+      <dt>문제</dt>
+      <dd>강원 18개 시군마다 어르신 이동 지원 기준이 달라(속초 70세·월 10회, 양양 65세·월 20회 등) 어르신이 자기가 쓸 수 있는 제도를 찾기 어렵습니다.</dd>
+      <dt>만든 것</dt>
+      <dd>시군별 제도와 신청 창구를 모아 안내하는 서비스를 기획했습니다. 내 역할은 강원 9개 시군(A구역)과 도 공통 지원사업 자료 수집이었습니다.</dd>
+      <dt>결과</dt>
+      <dd><ul>
+        <li>강원 시군 어르신 이동 지원사업 38건을 대상 나이·이용 한도·신청 방법·문의처까지 한 표로 정리</li>
+        <li>공개 자료로 확인되지 않는 부분은 국민신문고에 12건 문의, 받은 답변 5건을 결과에 반영</li>
+        <li>심사에서 선정되지는 못했습니다</li>
+      </ul></dd>
+    </dl>
     <p><span class="tag">자료 수집</span><span class="tag">기획</span><span class="tag">팀 프로젝트</span></p>
   </div>
 
-  <h2>앱 · 웹</h2>
+  <h2>그 밖에 만든 것</h2>
   <div class="card">
-    <h3>찰칵코치</h3>
-    <p class="meta">안드로이드 앱 · Kotlin</p>
-    <p>구도와 카메라 설정을 알려 주는 사진 코치 앱입니다.</p>
-  </div>
-  <div class="card">
-    <h3>코스로</h3>
-    <p class="meta">모바일 앱 · Expo(React Native) · Supabase</p>
-    <p>여행 일정을 짜고 공유하는 앱입니다. 장소 자동완성과 지도로 일정을 만들고, 여행 중에는 GPS로 장소 도착과 이동을 자동 기록합니다. 다른 사람의 공개 일정을 둘러보고 찜·복사·신고할 수 있습니다.</p>
-  </div>
-  <div class="card">
-    <h3>월세콕</h3>
-    <p class="meta">집주인·세입자용 월세 관리 앱 · Expo(React Native) · 웹 배포 · 안드로이드 출시 준비 중</p>
-    <p>집주인이 건물·호실·계약·월세 수납을 관리하고, 세입자는 설치 없이 웹으로 자기 계약을 확인하는 앱입니다.</p>
     <ul>
-      <li>장부, 수납 달력, 어르신 모드, 가족 공유, 납부일 푸시, 수동 입금 확인</li>
-      <li>안드로이드 비공개 테스트 단계이고, 소개 페이지는 <a href="https://wolsekok-landing.vercel.app">wolsekok-landing.vercel.app</a>에 공개돼 있습니다</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3>건물주</h3>
-    <p class="meta">집주인 개인용 관리 앱 · Expo(React Native) · 웹 자동 배포</p>
-    <p>집주인 한 명이 매물·세입자·월 수납을 관리하는 앱입니다. 웹이 주 대상이고 push할 때마다 자동으로 배포됩니다.</p>
-    <ul>
-      <li>매물 관리, 월별 수납 현황(미납·연체 계산), 계약 만료 알림 배지</li>
-      <li><a href="https://geonmulju.vercel.app">geonmulju.vercel.app</a></li>
-    </ul>
-    <p>개인정보처리방침과 계정 삭제 안내 페이지는 공개 저장소(soso-apps-legal)로 운영합니다.</p>
-  </div>
-  <div class="card">
-    <h3>정 군의 원고 — 한국어 추리 웹 게임 기획</h3>
-    <p class="meta">기획 · 웹 시제품 · 2026.11</p>
-    <p>순서가 섞인 원고 열두 장을 맞추면 사건과 범인이 드러나는 1930년대 경성 배경 추리 게임입니다. 비슷한 해외 퍼즐북은 있지만 한국어·디지털판은 없다는 것을 조사로 확인하고 시작했습니다.</p>
-    <ul>
-      <li>기획서 4종, 용어집, 결정 기록(ADR)으로 결정을 하나씩 확정</li>
-      <li>원고를 끌어서 정렬하는 웹 시제품 제작</li>
+      <li><b>찰칵코치</b> · 안드로이드(Kotlin) — 셔터를 누르기 전에 구도와 카메라 설정을 알려 주는 사진 코치 앱</li>
+      <li><b>코스로</b> · Expo·Supabase — 여행 일정을 짜고 공유하는 앱. 여행 중 GPS로 장소 도착과 이동을 기록</li>
+      <li><b>건물주</b> · Expo, 웹 자동 배포 — 집주인 한 명이 매물·세입자·월 수납(미납·연체 계산)을 관리. <a href="https://geonmulju.vercel.app">geonmulju.vercel.app</a></li>
+      <li><b>정 군의 원고</b> · 기획·웹 시제품 — 1930년대 경성 배경, 원고 열두 장을 맞추는 한국어 추리 웹 게임</li>
+      <li><b>FocusDim · RunCat · ClangNotch 개조</b> · Swift — 맨 앞 창만 밝게 두는 맥 앱과 오픈소스 개인 포크</li>
     </ul>
   </div>
 
-  <h2>맥 앱 · 도구</h2>
-  <div class="card">
-    <h3>FocusDim</h3>
-    <p class="meta">macOS 메뉴 막대 앱 · Swift</p>
-    <p>맨 앞 창만 밝게 두고 나머지 화면을 어둡게 가려 주는 개인용 앱입니다. 유료 앱의 동작 원리를 분석한 뒤 코드는 새로 작성했습니다.</p>
-  </div>
-  <div class="card">
-    <h3>RunCat Mine · ClangNotch 개조</h3>
-    <p class="meta">오픈소스 개인 포크 · Apache 2.0 · MIT</p>
-    <ul>
-      <li>RunCat: 실제 macOS 메모리 압력을 읽어 색으로 표시, 앱별 램 순위와 안전 종료 기능 추가</li>
-      <li>ClangNotch: 노치 아래에 FocusDim 조작 칸 추가, 앱끼리 알림으로 연동</li>
-    </ul>
-  </div>
+  <h2>가르친 경험</h2>
   <div class="card">
     <h3>릴스 만들기 수업과 제작 도구</h3>
     <p class="meta">1:1 강의 · 2026.11</p>
-    <p>채권추심 회사 담당자에게 직접 찍은 영상을 숏폼 릴스로 만드는 방법을 가르쳤습니다. 자르기·받아쓰기 자막·합치기를 한 번에 하는 도구를 만들고, 수강생이 윈도우 노트북에서 혼자 쓸 수 있게 패키지와 자가 점검 기능을 함께 전달했습니다.</p>
+    <p>회사 담당자에게 직접 찍은 영상을 숏폼 릴스로 만드는 방법을 가르쳤습니다. 자르기·받아쓰기 자막·합치기를 한 번에 하는 도구를 만들고, 수강생이 윈도우 노트북에서 혼자 쓸 수 있게 설치 패키지와 자가 점검 기능까지 함께 전달했습니다.</p>
   </div>
 
-  <h2>이번 해커톤에서 하고 싶은 것</h2>
+  <h2>멋사대학 한밭대에서 하고 싶은 것</h2>
   <div class="card">
-    <p>강원 이동도움에서 모은 공고 문서를 근거로, "양양 66세인데 월 몇 회 쓸 수 있어?"에 답하고 이용 가능한 제도를 추천하는 RAG 챗봇을 만들어 보려 합니다. 근거를 못 찾으면 "확인 불가"로 답하고, AutoRAG로 검색 방식을 숫자로 비교해 가장 좋은 조합을 고릅니다.</p>
+    <p>전공과 상관없이 AI를 도구로 써서 자기 문제를 해결해 보고 싶은 학생들과, 한 학기 안에 실제로 배포하고 사용자 반응까지 확인하는 동아리를 만들고 싶습니다. 프로젝트마다 이 페이지처럼 "문제 → 만든 것 → 결과"로 정리하고, 결과에는 확인할 수 있는 숫자를 넣는 문화를 만들려 합니다.</p>
   </div>
 
-  <footer>RAG·AutoRAG 구현 경험은 아직 없고, 이번 기회에 처음부터 배우고 싶습니다.</footer>
+  <footer>마지막 업데이트 2026.12</footer>
 </main>
 </body>
 </html>
